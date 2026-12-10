@@ -3,6 +3,7 @@ package com.leoniquin.niqdesktop
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.KeyguardManager
+import android.app.role.RoleManager
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Intent
@@ -29,6 +30,7 @@ class MainActivity : Activity() {
     private val folderRequest = 4102
     private val credentialRequest = 4103
     private val adminRequest = 4104
+    private val homeRoleRequest = 4105
     private val adminComponent by lazy { ComponentName(this, NiqDeviceAdminReceiver::class.java) }
     private val executor: Executor by lazy { Executor { command -> runOnUiThread(command) } }
 
@@ -92,6 +94,8 @@ class MainActivity : Activity() {
             (getSystemService(DEVICE_POLICY_SERVICE) as DevicePolicyManager).isAdminActive(adminComponent)
         @JavascriptInterface fun hasDeviceCredential(): Boolean =
             (getSystemService(KEYGUARD_SERVICE) as KeyguardManager).isDeviceSecure
+        @JavascriptInterface fun isDefaultLauncher(): Boolean = isHomeRoleHeld()
+        @JavascriptInterface fun requestDefaultLauncher() { runOnUiThread { requestHomeRole() } }
     }
 
     private fun authenticateWithDeviceLock() {
@@ -138,6 +142,30 @@ class MainActivity : Activity() {
         web.post { web.evaluateJavascript("window.onDeviceAuthResult && window.onDeviceAuthResult($ok,$safe)", null) }
     }
 
+    private fun isHomeRoleHeld(): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            getSystemService(RoleManager::class.java)?.isRoleHeld(RoleManager.ROLE_HOME) == true
+        } else {
+            val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+            val resolved = packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
+            resolved?.activityInfo?.packageName == packageName
+        }
+    }
+
+    private fun requestHomeRole() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val roleManager = getSystemService(RoleManager::class.java)
+            if (roleManager?.isRoleAvailable(RoleManager.ROLE_HOME) == true) {
+                startActivityForResult(roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME), homeRoleRequest)
+            } else {
+                authResult(false, "Android no permite seleccionar un launcher en este dispositivo.")
+            }
+        } else {
+            runCatching { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) }
+                .onFailure { startActivity(Intent(Settings.ACTION_SETTINGS)) }
+        }
+    }
+
     private fun requestDeviceAdmin() {
         val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN).apply {
             putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminComponent)
@@ -157,6 +185,11 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Android")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == homeRoleRequest) {
+            val selected = isHomeRoleHeld()
+            web.post { web.evaluateJavascript("window.onHomeRoleChanged && window.onHomeRoleChanged($selected)", null) }
+            return
+        }
         if (requestCode == credentialRequest) {
             authResult(resultCode == RESULT_OK, if (resultCode == RESULT_OK) "Identidad confirmada por Android" else "Autenticación cancelada o incorrecta.")
             return
