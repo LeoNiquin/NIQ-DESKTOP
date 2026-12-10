@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><title>NIQ DESKTOP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#fff;overflow:hidden;background:#101827}
+.desktop{height:100dvh;position:relative;background:radial-gradient(ellipse at 72% 42%,#2563a6 0,#173c70 27%,#101827 68%);padding:18px}
+.glow{position:absolute;width:65vw;height:65vw;max-width:560px;max-height:560px;border:48px solid #5bb7ff22;border-radius:50%;right:5%;top:12%;filter:blur(2px);pointer-events:none}
+.icons{position:relative;display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,78px);gap:16px;width:max-content}
+.shortcut{width:76px;min-height:80px;border:0;background:transparent;color:white;text-shadow:0 1px 4px #000;text-align:center;font-size:12px;border-radius:9px;padding:8px 3px}
+.shortcut:active,.shortcut:focus{background:#ffffff25;outline:1px solid #ffffff55}.ico{display:block;font-size:30px;margin-bottom:6px}
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:62px;background:#101722dd;backdrop-filter:blur(24px);border-top:1px solid #ffffff20;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 12px}
+.task{border:0;background:#ffffff13;color:white;border-radius:12px;height:44px;min-width:44px;font-size:22px;padding:0 12px}.task:active{background:#ffffff35}.clock{position:absolute;right:15px;text-align:right;font-size:11px;line-height:1.5}
+.start{display:none;position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:min(92vw,430px);max-height:70vh;overflow:auto;background:#172235ee;backdrop-filter:blur(28px);border:1px solid #ffffff25;border-radius:18px;padding:18px;box-shadow:0 20px 70px #0008}
+.start.open{display:block}.search{width:100%;padding:13px 15px;border:1px solid #ffffff30;border-radius:10px;background:#ffffff12;color:white;font-size:15px;margin:10px 0 14px}.appgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.app{background:#ffffff10;border:1px solid #ffffff12;border-radius:12px;color:white;padding:12px 4px;min-height:70px}.app span{display:block;font-size:22px;margin-bottom:5px}.hint{position:absolute;bottom:78px;left:18px;font-size:11px;color:#ffffff99}
+@media(orientation:landscape){.icons{grid-template-columns:repeat(4,78px)}.start{left:12px;transform:none}.hint{display:none}}
+</style></head>
+<body><main class="desktop"><div class="glow"></div>
+<div class="icons">
+<button class="shortcut" onclick="openApps()"><span class="ico">📱</span>Aplicaciones</button>
+<button class="shortcut" onclick="toast('El explorador de archivos llegará en la siguiente fase')"><span class="ico">📁</span>Archivos</button>
+<button class="shortcut" onclick="toast('Configuración en desarrollo')"><span class="ico">⚙️</span>Configuración</button>
+<button class="shortcut" onclick="toast('NIQ DESKTOP · versión 0.1.0')"><span class="ico">💻</span>Acerca de</button>
+</div><div class="hint">NIQ DESKTOP · Tu teléfono, tu escritorio</div>
+<section class="start" id="start"><h2 style="margin:0">Inicio</h2><input class="search" id="search" placeholder="Buscar aplicaciones…" oninput="filterApps(this.value)"><div class="appgrid" id="appgrid"></div></section>
+<footer class="taskbar"><button class="task" onclick="showStartMenu()">⊞</button><button class="task" onclick="openApps()">▦</button><button class="task" onclick="toast('Explorador próximamente')">📁</button><div class="clock"><div id="time">--:--</div><div id="date"></div></div></footer>
+</main>
+<script>
+let apps=[];function showStartMenu(){document.getElementById('start').classList.toggle('open')}window.showStartMenu=showStartMenu;
+function toast(s){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style='position:absolute;bottom:78px;left:50%;transform:translateX(-50%);background:#18263a;padding:12px 18px;border-radius:12px;z-index:5';document.body.append(t)}t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function openApps(){showStartMenu();loadApps()}
+function loadApps(){try{apps=JSON.parse(window.NIQ?.getApps?.()||'[]')}catch(e){apps=[]}renderApps(apps)}
+function renderApps(list){document.getElementById('appgrid').innerHTML=list.map(a=>'<button class="app" onclick="launch(\''+a.packageName+'\')"><span>🧩</span>'+escapeHtml(a.name)+'</button>').join('')||'<p>La lista de aplicaciones aparecerá en Android.</p>'}
+function filterApps(q){renderApps(apps.filter(a=>a.name.toLowerCase().includes(q.toLowerCase())))}
+function launch(p){window.NIQ?.launchApp?.(p);document.getElementById('start').classList.remove('open')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tick(){let d=new Date();document.getElementById('time').textContent=d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString('es-PE',{day:'2-digit',month:'short'})}tick();setInterval(tick,10000);
+document.addEventListener('DOMContentLoaded',()=>{if(window.NIQ)loadApps()});
+</script></body></html>
