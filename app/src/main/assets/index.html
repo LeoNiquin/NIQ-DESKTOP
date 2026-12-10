@@ -31,6 +31,16 @@ button,input{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highli
 .field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#ffffff12;color:white;margin:6px 0}
 .taskdot{width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;margin-left:5px}
 .toast{position:absolute;z-index:50;bottom:86px;left:50%;transform:translateX(-50%);background:#17263c;padding:12px 18px;border:1px solid var(--line);border-radius:12px;max-width:90%;box-shadow:0 8px 30px #0008}
+.window-dock{display:flex;align-items:center;gap:5px;max-width:min(48vw,520px);overflow-x:auto;scrollbar-width:none}
+.window-dock:empty{display:none}
+.task-window{height:42px;min-width:42px;max-width:150px;border:1px solid #ffffff20;border-radius:11px;background:#ffffff0d;padding:0 10px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.task-window.active{background:#1677c966;border-color:#56b5ff}
+.window.snap-left{left:0!important;top:0!important;width:50%!important;height:calc(100% - 78px)!important}
+.window.snap-right{left:50%!important;top:0!important;width:50%!important;height:calc(100% - 78px)!important}
+.winbar{user-select:none;-webkit-user-select:none}
+.window{resize:both;max-width:100vw;max-height:calc(100dvh - 80px)}
+@media(max-width:520px){.window-dock{max-width:34vw}.task-window{max-width:86px;padding:0 7px}.window{resize:none}.window.snap-left,.window.snap-right{left:2%!important;top:3%!important;width:96%!important;height:84%!important}}
+
 @media(min-width:700px){.desktop{padding:26px}.icons{grid-template-columns:repeat(5,100px);gap:16px}.shortcut{width:96px;min-height:108px;font-size:13px}.ico{font-size:42px}.taskbar{min-height:72px}.appgrid{grid-template-columns:repeat(4,1fr)}}
 @media(orientation:landscape) and (min-width:700px){.icons{grid-template-columns:repeat(6,100px)}}
 @media(max-width:520px){.clock{right:8px;font-size:10px}.taskbar{justify-content:flex-start;padding-right:100px}.task{min-width:43px;padding:0 9px}.window{left:3%;width:94%;top:5%;height:82%}.desktop-head{top:10px;right:10px}.pill{padding:7px 9px}}
@@ -50,7 +60,7 @@ button,input{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highli
 <section class="start" id="start"><h2 style="margin:0">Inicio</h2><input class="search" id="search" placeholder="Buscar aplicaciones…" oninput="filterApps(this.value)"><div class="appgrid" id="appgrid"></div></section>
 <footer class="taskbar">
 <button class="task" onclick="showStartMenu()">⊞</button><button class="task" onclick="openApps()">▦</button><button class="task" onclick="openPanel('files')">📁</button><button class="task" onclick="openPanel('widgets')">🗓</button><button class="task" onclick="openPanel('control')">☰</button>
-<div class="clock"><div id="time">--:--</div><div id="date"></div></div>
+<div class="window-dock" id="windowDock"></div><div class="clock"><div id="time">--:--</div><div id="date"></div></div>
 </footer>
 </main>
 <script>
@@ -69,7 +79,9 @@ function openPanel(kind){
  const id='win'+(++winCount);const titles={performance:'Monitor del sistema',files:'Explorador de archivos',control:'Centro de control',assistant:'NIQ Assistant',widgets:'Widgets y agenda',settings:'Personalización y ajustes',about:'NIQ DESKTOP 6 · Professional'};
  const w=document.createElement('section');w.className='window';w.id=id;w.style.zIndex=++z;
  w.innerHTML='<div class="winbar" onpointerdown="dragStart(event,\''+id+'\')"><strong>'+titles[kind]+'</strong><div class="win-actions"><button onclick="minimize(\''+id+'\')">—</button><button onclick="maximize(\''+id+'\')">□</button><button onclick="closeWin(\''+id+'\')">×</button></div></div><div class="winbody">'+panelContent(kind)+'</div>';
- document.body.append(w);w.addEventListener('pointerdown',()=>w.style.zIndex=++z);
+ document.body.append(w);w.addEventListener('pointerdown',()=>{w.style.zIndex=++z;syncWindowDock(id)});w.querySelector('.winbar').addEventListener('dblclick',()=>maximize(id));
+ const dock=$('windowDock');if(dock){const b=document.createElement('button');b.className='task-window active';b.id='task-'+id;b.textContent=titles[kind];b.onclick=()=>restoreWin(id);dock.append(b)}
+ if(kind==='widgets'){try{const n=localStorage.getItem('niq-note')||'';if($('note'))$('note').value=n;if($('savedNote'))$('savedNote').textContent=n?'Nota guardada en este dispositivo':''}catch(e){}}
  if(kind==='performance')refreshSystem();if(kind==='security'){const ok=window.NIQ?.hasDeviceCredential?.();const el=$('secureStatus');if(el)el.textContent=ok?'Bloqueo de Android configurado':'Configura primero un bloqueo en Android';}
  if(kind==='files'){}
 }
@@ -96,12 +108,14 @@ function onPickedFile(name,uri){if($('fileResult'))$('fileResult').innerHTML='Se
 function systemSetting(kind){window.NIQ?.openSettings?.(kind)}
 function askNiq(){let q=($('ask')?.value||'').toLowerCase(),a='Puedo abrir el explorador, monitor del sistema, widgets, personalización o centro de control.';if(q.includes('archivo')||q.includes('carpeta')){openPanel('files');a='Abriendo el explorador de archivos.'}else if(q.includes('sistema')||q.includes('rendimiento')||q.includes('ram')){openPanel('performance');a='Abriendo el monitor del sistema.'}else if(q.includes('widget')||q.includes('fecha')||q.includes('hora')){openPanel('widgets');a='Abriendo widgets y agenda.'}else if(q.includes('ajuste')||q.includes('tema')||q.includes('color')){openPanel('settings');a='Abriendo personalización.'}else if(q.includes('control')||q.includes('wifi')||q.includes('bluetooth')){openPanel('control');a='Abriendo centro de control.'}if($('answer'))$('answer').textContent=a}
 function theme(t){$('desktop').dataset.theme=t;try{localStorage.setItem('niq-theme',t)}catch(e){}toast('Tema actualizado')}
-function toggleWorkstation(){document.body.classList.toggle('workstation');$('workMode').textContent=document.body.classList.contains('workstation')?'Modo estación de trabajo activado.':'Modo adaptable estándar.'}
+function toggleWorkstation(){document.body.classList.toggle('workstation');const on=document.body.classList.contains('workstation');try{localStorage.setItem('niq-workstation',on?'1':'0')}catch(e){}$('workMode').textContent=on?'Modo estación de trabajo activado.':'Modo adaptable estándar.'}
 function saveNote(){let n=$('note')?.value||'';try{localStorage.setItem('niq-note',n)}catch(e){}if($('savedNote'))$('savedNote').textContent=n?'Guardado: '+n:'Nota vacía'}
-function closeWin(id){$(id)?.remove()}
-function minimize(id){let w=$(id);if(w)w.style.display='none'}
-function maximize(id){$(id)?.classList.toggle('max')}
+function syncWindowDock(id){document.querySelectorAll('.task-window').forEach(b=>b.classList.toggle('active',b.id==='task-'+id))}
+function restoreWin(id){let w=$(id);if(!w)return;w.style.display='flex';w.style.zIndex=++z;syncWindowDock(id)}
+function closeWin(id){$(id)?.remove();$('task-'+id)?.remove()}
+function minimize(id){let w=$(id);if(w){w.style.display='none';$('task-'+id)?.classList.remove('active')}}
+function maximize(id){let w=$(id);if(!w)return;w.classList.remove('snap-left','snap-right');w.classList.toggle('max');restoreWin(id)}
 function dragStart(e,id){if(e.target.closest('button'))return;let w=$(id),r=w.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;w.style.zIndex=++z;function move(ev){w.style.left=Math.max(0,Math.min(innerWidth-r.width,r.left+ev.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-r.height-70,r.top+ev.clientY-sy))+'px'}function end(){window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end)}window.addEventListener('pointermove',move);window.addEventListener('pointerup',end)}
 function tick(){let d=new Date(),time=d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}),date=d.toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'});$('time').textContent=time;$('date').textContent=date;if($('widgetTime'))$('widgetTime').textContent=time;if($('widgetDate'))$('widgetDate').textContent=date}
-try{$('desktop').dataset.theme=localStorage.getItem('niq-theme')||'blue'}catch(e){}tick();setInterval(tick,10000);document.addEventListener('DOMContentLoaded',()=>{if(window.NIQ)loadApps()});
+try{$('desktop').dataset.theme=localStorage.getItem('niq-theme')||'blue';if(localStorage.getItem('niq-workstation')==='1')document.body.classList.add('workstation')}catch(e){}tick();setInterval(tick,10000);document.addEventListener('DOMContentLoaded',()=>{if(window.NIQ)loadApps()});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code==='Space'){e.preventDefault();showStartMenu()}if(e.key==='Escape')$('start').classList.remove('open')});
 </script></body></html>
