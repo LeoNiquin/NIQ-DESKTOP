@@ -2,66 +2,99 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>NIQ DESKTOP</title>
+<meta name="theme-color" content="#0b1220"><title>NIQ DESKTOP 6 · Workstation</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:#fff;overflow:hidden;background:#101827}
-.desktop{height:100dvh;position:relative;background:radial-gradient(ellipse at 72% 42%,#2563a6 0,#173c70 27%,#101827 68%);padding:18px}
-.glow{position:absolute;width:65vw;height:65vw;max-width:560px;max-height:560px;border:48px solid #5bb7ff22;border-radius:50%;right:5%;top:12%;filter:blur(2px);pointer-events:none}
-.icons{position:relative;display:grid;grid-auto-flow:row;grid-template-columns:repeat(2,78px);gap:16px;width:max-content}
-.shortcut{width:76px;min-height:80px;border:0;background:transparent;color:white;text-shadow:0 1px 4px #000;text-align:center;font-size:12px;border-radius:9px;padding:8px 3px}
-.shortcut:active,.shortcut:focus{background:#ffffff25;outline:1px solid #ffffff55}.ico{display:block;font-size:30px;margin-bottom:6px}
-.taskbar{position:absolute;bottom:0;left:0;right:0;height:62px;background:#101722dd;backdrop-filter:blur(24px);border-top:1px solid #ffffff20;display:flex;align-items:center;justify-content:center;gap:9px;padding:7px 12px}
-.task{border:0;background:#ffffff13;color:white;border-radius:12px;height:44px;min-width:44px;font-size:22px;padding:0 12px}.task:active{background:#ffffff35}.clock{position:absolute;right:15px;text-align:right;font-size:11px;line-height:1.5}
-.start{display:none;position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:min(92vw,430px);max-height:70vh;overflow:auto;background:#172235ee;backdrop-filter:blur(28px);border:1px solid #ffffff25;border-radius:18px;padding:18px;box-shadow:0 20px 70px #0008}
-.start.open{display:block}.search{width:100%;padding:13px 15px;border:1px solid #ffffff30;border-radius:10px;background:#ffffff12;color:white;font-size:15px;margin:10px 0 14px}.appgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.app{background:#ffffff10;border:1px solid #ffffff12;border-radius:12px;color:white;padding:12px 4px;min-height:70px}.app span{display:block;font-size:22px;margin-bottom:5px}.hint{position:absolute;bottom:78px;left:18px;font-size:11px;color:#ffffff99}
-@media(orientation:landscape){.icons{grid-template-columns:repeat(4,78px)}.start{left:12px;transform:none}.hint{display:none}}
-
-/* NIQ DESKTOP 0.2 · touch-first workstation layout */
-html,body{width:100%;height:100%;touch-action:pan-x pan-y}
-button,input{font:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.shortcut{min-width:88px;min-height:100px;padding:12px 7px;font-size:13px;border:1px solid transparent}
-.shortcut:active{transform:scale(.96);background:#ffffff30}
-.ico{font-size:38px;filter:drop-shadow(0 4px 5px #0007)}
-.taskbar{height:72px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
-.task{min-width:54px;height:52px;font-size:25px;border:1px solid #ffffff18}
-.search{min-height:50px;font-size:16px}
-.app{min-height:88px;font-size:13px}
-.app:active,.task:active{transform:scale(.96);background:#ffffff35}
-.start{padding:22px}
-@media(min-width:700px){
- .desktop{padding:26px}
- .icons{grid-template-columns:repeat(5,100px);gap:20px}
- .shortcut{width:96px;min-height:112px;font-size:14px}
- .ico{font-size:44px}
- .taskbar{height:76px}
- .start{width:min(560px,70vw);left:50%;transform:translateX(-50%)}
- .appgrid{grid-template-columns:repeat(4,1fr);gap:12px}
-}
-@media(orientation:landscape) and (min-width:700px){
- .icons{grid-template-columns:repeat(6,100px)}
- .start{left:50%;transform:translateX(-50%)}
-}
+:root{--glass:#101d31dd;--line:#ffffff20;--accent:#56b5ff;--text:#f5f8ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:#0b1220}
+button,input{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.desktop{height:100dvh;position:relative;overflow:hidden;padding:18px;background:radial-gradient(ellipse at 72% 38%,#27669b 0,#173b68 29%,#0b1220 72%);transition:background .3s}
+.desktop[data-theme="violet"]{background:radial-gradient(ellipse at 70% 35%,#7545a4 0,#30224f 35%,#0b1020 75%)}
+.desktop[data-theme="emerald"]{background:radial-gradient(ellipse at 70% 35%,#287c71 0,#16483f 35%,#091b20 75%)}
+.desktop[data-theme="midnight"]{background:radial-gradient(ellipse at 70% 35%,#34415b 0,#172238 38%,#070b14 78%)}
+.glow{position:absolute;width:62vw;height:62vw;max-width:560px;max-height:560px;border:48px solid #8dd1ff20;border-radius:50%;right:5%;top:10%;filter:blur(2px);pointer-events:none}
+.desktop-head{position:absolute;right:20px;top:16px;display:flex;gap:8px;z-index:2}
+.pill{border:1px solid var(--line);background:#0b1529a8;border-radius:13px;padding:9px 12px;backdrop-filter:blur(18px);font-size:12px}
+.icons{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,88px);gap:12px;width:max-content}
+.shortcut{width:88px;min-height:92px;border:1px solid transparent;background:transparent;text-shadow:0 1px 4px #000;text-align:center;font-size:12px;border-radius:12px;padding:10px 5px}
+.shortcut:active,.shortcut:focus{background:#ffffff25;outline:1px solid #ffffff55}.ico{display:block;font-size:34px;margin-bottom:6px;filter:drop-shadow(0 4px 5px #0007)}
+.taskbar{position:absolute;bottom:0;left:0;right:0;min-height:68px;background:#101722df;backdrop-filter:blur(24px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px max(8px,env(safe-area-inset-bottom));z-index:20}
+.task{border:1px solid #ffffff18;background:#ffffff13;border-radius:13px;min-width:48px;height:48px;font-size:22px;padding:0 12px}.task:active{background:#ffffff35;transform:scale(.96)}
+.clock{position:absolute;right:14px;text-align:right;font-size:11px;line-height:1.5}
+.start{display:none;position:absolute;z-index:25;bottom:78px;left:50%;transform:translateX(-50%);width:min(94vw,520px);max-height:76vh;overflow:auto;background:var(--glass);backdrop-filter:blur(28px);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 20px 70px #0009}
+.start.open{display:block}.search{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#ffffff12;color:white;margin:10px 0 14px;min-height:48px}.appgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.app{background:#ffffff10;border:1px solid #ffffff12;border-radius:13px;padding:12px 5px;min-height:76px;font-size:12px}.app span{display:block;font-size:23px;margin-bottom:5px}
+.window{position:absolute;z-index:10;left:5%;top:9%;width:min(90%,760px);height:min(76%,620px);min-height:260px;background:#101a2cf2;border:1px solid #ffffff30;border-radius:18px;box-shadow:0 24px 80px #0009;backdrop-filter:blur(26px);overflow:hidden;display:flex;flex-direction:column}
+.window.max{left:1%!important;top:1%!important;width:98%!important;height:calc(100% - 84px)!important}
+.winbar{height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#ffffff0c;border-bottom:1px solid var(--line);touch-action:none;cursor:grab}
+.winbar strong{font-size:13px}.win-actions{display:flex;gap:6px}.win-actions button{width:34px;height:32px;border:0;border-radius:8px;background:#ffffff12}
+.winbody{padding:16px;overflow:auto;flex:1}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.tile{background:#ffffff0c;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:90px}.tile b{display:block;font-size:20px;margin:7px 0}.muted{color:#aebbd0;font-size:12px}.action{border:1px solid #ffffff22;background:#ffffff12;border-radius:11px;padding:11px 14px;margin:4px 4px 4px 0}.action.primary{background:#1677c9;border-color:#55b6ff}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#ffffff12;color:white;margin:6px 0}
+.taskdot{width:7px;height:7px;background:var(--accent);border-radius:50%;display:inline-block;margin-left:5px}
+.toast{position:absolute;z-index:50;bottom:86px;left:50%;transform:translateX(-50%);background:#17263c;padding:12px 18px;border:1px solid var(--line);border-radius:12px;max-width:90%;box-shadow:0 8px 30px #0008}
+@media(min-width:700px){.desktop{padding:26px}.icons{grid-template-columns:repeat(5,100px);gap:16px}.shortcut{width:96px;min-height:108px;font-size:13px}.ico{font-size:42px}.taskbar{min-height:72px}.appgrid{grid-template-columns:repeat(4,1fr)}}
+@media(orientation:landscape) and (min-width:700px){.icons{grid-template-columns:repeat(6,100px)}}
+@media(max-width:520px){.clock{right:8px;font-size:10px}.taskbar{justify-content:flex-start;padding-right:100px}.task{min-width:43px;padding:0 9px}.window{left:3%;width:94%;top:5%;height:82%}.desktop-head{top:10px;right:10px}.pill{padding:7px 9px}}
 </style></head>
-<body><main class="desktop"><div class="glow"></div>
+<body>
+<main class="desktop" id="desktop" data-theme="blue">
+<div class="glow"></div>
+<div class="desktop-head"><button class="pill" onclick="openPanel('performance')">⚡ Sistema</button><button class="pill" onclick="openPanel('control')">☰ Control</button></div>
 <div class="icons">
-<button class="shortcut" onclick="openApps()"><span class="ico">📱</span>Aplicaciones</button>
-<button class="shortcut" onclick="toast('El explorador de archivos llegará en la siguiente fase')"><span class="ico">📁</span>Archivos</button>
-<button class="shortcut" onclick="toast('Configuración en desarrollo')"><span class="ico">⚙️</span>Configuración</button>
-<button class="shortcut" onclick="toast('NIQ DESKTOP · versión 0.1.0')"><span class="ico">💻</span>Acerca de</button>
-</div><div class="hint">NIQ DESKTOP · Tu teléfono, tu escritorio</div>
+<button class="shortcut" onclick="openApps()"><span class="ico">▦</span>Aplicaciones</button>
+<button class="shortcut" onclick="openPanel('files')"><span class="ico">📁</span>Explorador</button>
+<button class="shortcut" onclick="openPanel('settings')"><span class="ico">⚙️</span>Configuración</button>
+<button class="shortcut" onclick="openPanel('widgets')"><span class="ico">🗓️</span>Widgets</button>
+<button class="shortcut" onclick="openPanel('assistant')"><span class="ico">✦</span>NIQ Assistant</button>
+<button class="shortcut" onclick="openPanel('about')"><span class="ico">💻</span>Acerca de</button>
+</div>
 <section class="start" id="start"><h2 style="margin:0">Inicio</h2><input class="search" id="search" placeholder="Buscar aplicaciones…" oninput="filterApps(this.value)"><div class="appgrid" id="appgrid"></div></section>
-<footer class="taskbar"><button class="task" onclick="showStartMenu()">⊞</button><button class="task" onclick="openApps()">▦</button><button class="task" onclick="toast('Explorador próximamente')">📁</button><div class="clock"><div id="time">--:--</div><div id="date"></div></div></footer>
+<footer class="taskbar">
+<button class="task" onclick="showStartMenu()">⊞</button><button class="task" onclick="openApps()">▦</button><button class="task" onclick="openPanel('files')">📁</button><button class="task" onclick="openPanel('widgets')">🗓</button><button class="task" onclick="openPanel('control')">☰</button>
+<div class="clock"><div id="time">--:--</div><div id="date"></div></div>
+</footer>
 </main>
 <script>
-let apps=[];function showStartMenu(){document.getElementById('start').classList.toggle('open')}window.showStartMenu=showStartMenu;
-function toast(s){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style='position:absolute;bottom:78px;left:50%;transform:translateX(-50%);background:#18263a;padding:12px 18px;border-radius:12px;z-index:5';document.body.append(t)}t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
-function openApps(){showStartMenu();loadApps()}
+let apps=[],z=30,winCount=0,device={};
+const $=id=>document.getElementById(id);
+function toast(s){let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.append(t)}t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function showStartMenu(){$('start').classList.toggle('open')}window.showStartMenu=showStartMenu;
+function openApps(){if(!$('start').classList.contains('open'))showStartMenu();loadApps()}
 function loadApps(){try{apps=JSON.parse(window.NIQ?.getApps?.()||'[]')}catch(e){apps=[]}renderApps(apps)}
-function renderApps(list){document.getElementById('appgrid').innerHTML=list.map(a=>'<button class="app" onclick="launch(\''+a.packageName+'\')"><span>🧩</span>'+escapeHtml(a.name)+'</button>').join('')||'<p>La lista de aplicaciones aparecerá en Android.</p>'}
+function renderApps(list){$('appgrid').innerHTML=list.map(a=>'<button class="app" onclick="launch(\''+a.packageName+'\')"><span>🧩</span>'+esc(a.name)+'</button>').join('')||'<p>Las aplicaciones instaladas aparecerán aquí en Android.</p>'}
 function filterApps(q){renderApps(apps.filter(a=>a.name.toLowerCase().includes(q.toLowerCase())))}
-function launch(p){window.NIQ?.launchApp?.(p);document.getElementById('start').classList.remove('open')}
-function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function tick(){let d=new Date();document.getElementById('time').textContent=d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'});document.getElementById('date').textContent=d.toLocaleDateString('es-PE',{day:'2-digit',month:'short'})}tick();setInterval(tick,10000);
-document.addEventListener('DOMContentLoaded',()=>{if(window.NIQ)loadApps()});
+function launch(p){window.NIQ?.launchApp?.(p);$('start').classList.remove('open')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openPanel(kind){
+ $('start').classList.remove('open');
+ const id='win'+(++winCount);const titles={performance:'Monitor del sistema',files:'Explorador de archivos',control:'Centro de control',assistant:'NIQ Assistant',widgets:'Widgets y agenda',settings:'Personalización y ajustes',about:'NIQ DESKTOP 6 · Professional'};
+ const w=document.createElement('section');w.className='window';w.id=id;w.style.zIndex=++z;
+ w.innerHTML='<div class="winbar" onpointerdown="dragStart(event,\''+id+'\')"><strong>'+titles[kind]+'</strong><div class="win-actions"><button onclick="minimize(\''+id+'\')">—</button><button onclick="maximize(\''+id+'\')">□</button><button onclick="closeWin(\''+id+'\')">×</button></div></div><div class="winbody">'+panelContent(kind)+'</div>';
+ document.body.append(w);w.addEventListener('pointerdown',()=>w.style.zIndex=++z);
+ if(kind==='performance')refreshSystem();
+ if(kind==='files'){}
+}
+function panelContent(k){
+ if(k==='performance')return '<div class="cards"><div class="tile">Dispositivo<b id="model">Consultando…</b><span class="muted">Modelo Android</span></div><div class="tile">Memoria disponible<b id="ram">—</b><span class="muted">RAM del sistema</span></div><div class="tile">Almacenamiento libre<b id="storage">—</b><span class="muted">Espacio interno</span></div><div class="tile">Android<b id="android">—</b><span class="muted">Versión del sistema</span></div></div><p class="muted">Los datos dependen de lo que Android permita consultar al dispositivo.</p><button class="action primary" onclick="refreshSystem()">Actualizar datos</button>';
+ if(k==='files')return '<h3>Explorador</h3><p class="muted">Abre documentos o selecciona una carpeta dando permiso desde Android.</p><button class="action primary" onclick="pickFiles()">📄 Elegir archivo</button><button class="action" onclick="pickFolder()">📁 Elegir carpeta</button><div id="fileResult" class="tile" style="margin-top:12px">Todavía no has seleccionado archivos.</div>';
+ if(k==='control')return '<h3>Accesos rápidos</h3><div class="cards"><button class="tile" onclick="systemSetting(\'wifi\')">📶<b>Wi-Fi</b><span class="muted">Ajustes de red</span></button><button class="tile" onclick="systemSetting(\'bluetooth\')">ᛒ<b>Bluetooth</b><span class="muted">Conexiones</span></button><button class="tile" onclick="systemSetting(\'display\')">☀️<b>Pantalla</b><span class="muted">Brillo y pantalla</span></button><button class="tile" onclick="systemSetting(\'sound\')">🔊<b>Sonido</b><span class="muted">Volumen</span></button><button class="tile" onclick="systemSetting(\'settings\')">⚙️<b>Ajustes Android</b><span class="muted">Configuración completa</span></button></div><p class="muted">Android solicita que los cambios protegidos se realicen en sus propios ajustes.</p>';
+ if(k==='assistant')return '<h3>¿En qué te ayudo?</h3><p class="muted">Asistente local para encontrar funciones y abrir herramientas del escritorio.</p><input class="field" id="ask" placeholder="Ej.: abrir archivos, sistema, widgets…" onkeydown="if(event.key===\'Enter\')askNiq()"><button class="action primary" onclick="askNiq()">Consultar</button><div id="answer" class="tile" style="margin-top:12px">Hola. Soy NIQ Assistant. Puedo guiarte por las funciones de este escritorio.</div>';
+ if(k==='widgets')return '<div class="cards"><div class="tile">Hora actual<b id="widgetTime">—</b><span class="muted">Reloj del dispositivo</span></div><div class="tile">Fecha<b id="widgetDate">—</b><span class="muted">Calendario</span></div><div class="tile">Agenda<b>Notas rápidas</b><input class="field" id="note" placeholder="Escribe una nota…"><button class="action" onclick="saveNote()">Guardar nota</button><div id="savedNote" class="muted"></div></div><div class="tile">Clima<b>Consulta local</b><span class="muted">El pronóstico en vivo se añadirá al conectar un proveedor meteorológico.</span></div></div>';
+ if(k==='settings')return '<h3>Personaliza tu escritorio</h3><p class="muted">Selecciona un tema visual.</p><button class="action" onclick="theme(\'blue\')">🔵 Azul Windows</button><button class="action" onclick="theme(\'violet\')">🟣 Violeta</button><button class="action" onclick="theme(\'emerald\')">🟢 Esmeralda</button><button class="action" onclick="theme(\'midnight\')">🌑 Medianoche</button><hr style="border-color:#ffffff20"><button class="action primary" onclick="toggleWorkstation()">🖥️ Alternar modo estación de trabajo</button><p id="workMode" class="muted">Diseño adaptable a pantalla grande y orientación horizontal.</p><button class="action" onclick="systemSetting(\'settings\')">Abrir ajustes de Android</button>';
+ return '<h2>NIQ DESKTOP</h2><h3>Professional Workstation</h3><p>Un escritorio táctil para Android, inspirado en la experiencia de una PC.</p><div class="tile"><b>Edición 6 · En desarrollo</b><span class="muted">Las funciones se habilitarán y verificarán por etapas.</span></div><p class="muted">No convierte el procesador del teléfono en un Intel i9 ni ejecuta programas Windows nativos. Las aplicaciones Android se abren desde el sistema.</p>';
+}
+function refreshSystem(){try{device=JSON.parse(window.NIQ?.deviceInfo?.()||'{}')}catch(e){device={}};if($('model'))$('model').textContent=device.model||'Android';if($('android'))$('android').textContent=device.android||'—';if($('ram'))$('ram').textContent=device.ram||'No disponible';if($('storage'))$('storage').textContent=device.storage||'No disponible'}
+function pickFiles(){if(window.NIQ?.pickFiles)window.NIQ.pickFiles();else toast('Selector de archivos no disponible en esta compilación')}
+function pickFolder(){if(window.NIQ?.pickFolder)window.NIQ.pickFolder();else toast('Selector de carpetas no disponible en esta compilación')}
+function onPickedFile(name,uri){if($('fileResult'))$('fileResult').innerHTML='Seleccionado: <b>'+esc(name)+'</b><br><span class="muted">Acceso concedido por Android</span>';toast('Archivo seleccionado')}
+function systemSetting(kind){window.NIQ?.openSettings?.(kind)}
+function askNiq(){let q=($('ask')?.value||'').toLowerCase(),a='Puedo abrir el explorador, monitor del sistema, widgets, personalización o centro de control.';if(q.includes('archivo')||q.includes('carpeta')){openPanel('files');a='Abriendo el explorador de archivos.'}else if(q.includes('sistema')||q.includes('rendimiento')||q.includes('ram')){openPanel('performance');a='Abriendo el monitor del sistema.'}else if(q.includes('widget')||q.includes('fecha')||q.includes('hora')){openPanel('widgets');a='Abriendo widgets y agenda.'}else if(q.includes('ajuste')||q.includes('tema')||q.includes('color')){openPanel('settings');a='Abriendo personalización.'}else if(q.includes('control')||q.includes('wifi')||q.includes('bluetooth')){openPanel('control');a='Abriendo centro de control.'}if($('answer'))$('answer').textContent=a}
+function theme(t){$('desktop').dataset.theme=t;try{localStorage.setItem('niq-theme',t)}catch(e){}toast('Tema actualizado')}
+function toggleWorkstation(){document.body.classList.toggle('workstation');$('workMode').textContent=document.body.classList.contains('workstation')?'Modo estación de trabajo activado.':'Modo adaptable estándar.'}
+function saveNote(){let n=$('note')?.value||'';try{localStorage.setItem('niq-note',n)}catch(e){}if($('savedNote'))$('savedNote').textContent=n?'Guardado: '+n:'Nota vacía'}
+function closeWin(id){$(id)?.remove()}
+function minimize(id){let w=$(id);if(w)w.style.display='none'}
+function maximize(id){$(id)?.classList.toggle('max')}
+function dragStart(e,id){if(e.target.closest('button'))return;let w=$(id),r=w.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;w.style.zIndex=++z;function move(ev){w.style.left=Math.max(0,Math.min(innerWidth-r.width,r.left+ev.clientX-sx))+'px';w.style.top=Math.max(0,Math.min(innerHeight-r.height-70,r.top+ev.clientY-sy))+'px'}function end(){window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',end)}window.addEventListener('pointermove',move);window.addEventListener('pointerup',end)}
+function tick(){let d=new Date(),time=d.toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'}),date=d.toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'});$('time').textContent=time;$('date').textContent=date;if($('widgetTime'))$('widgetTime').textContent=time;if($('widgetDate'))$('widgetDate').textContent=date}
+try{$('desktop').dataset.theme=localStorage.getItem('niq-theme')||'blue'}catch(e){}tick();setInterval(tick,10000);document.addEventListener('DOMContentLoaded',()=>{if(window.NIQ)loadApps()});
 </script></body></html>
