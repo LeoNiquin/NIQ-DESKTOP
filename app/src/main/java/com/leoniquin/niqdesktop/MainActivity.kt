@@ -159,7 +159,7 @@ class MainActivity : Activity() {
         }
         @JavascriptInterface fun requestDndAccess() { runOnUiThread { runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) } } }
         @JavascriptInterface fun hasNotificationAccess(): Boolean {
-            val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_NOTIFICATION_LISTENERS) ?: return false
+            val enabled = Settings.Secure.getString(contentResolver, "enabled_notification_listeners") ?: return false
             return enabled.split(":").contains(ComponentName(this@MainActivity, NiqNotificationListenerService::class.java).flattenToString())
         }
         @JavascriptInterface fun deviceCapabilities(): String {
