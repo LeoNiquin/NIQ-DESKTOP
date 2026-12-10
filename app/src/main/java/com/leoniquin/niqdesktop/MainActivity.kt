@@ -19,6 +19,9 @@ import android.os.Bundle
 import android.os.CancellationSignal
 import android.os.Environment
 import android.os.StatFs
+import android.hardware.display.DisplayManager
+import android.view.Display
+import android.view.InputDevice
 import android.provider.Settings
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
@@ -44,8 +47,18 @@ class MainActivity : Activity() {
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
         web.settings.allowFileAccess = true
+        web.settings.allowContentAccess = true
+        web.settings.javaScriptCanOpenWindowsAutomatically = true
+        web.settings.setSupportZoom(false)
+        web.isFocusable = true
+        web.isFocusableInTouchMode = true
         web.webViewClient = WebViewClient()
-        web.webChromeClient = WebChromeClient()
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(message: android.webkit.ConsoleMessage): Boolean {
+                android.util.Log.d("NIQ-DESKTOP", "Console: " + message.message())
+                return true
+            }
+        }
         web.addJavascriptInterface(DesktopBridge(), "NIQ")
         setContentView(web)
         web.loadUrl("file:///android_asset/index.html")
@@ -145,6 +158,29 @@ class MainActivity : Activity() {
             return "ok"
         }
         @JavascriptInterface fun requestDndAccess() { runOnUiThread { runCatching { startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)) } } }
+        @JavascriptInterface fun hasNotificationAccess(): Boolean {
+            val enabled = Settings.Secure.getString(contentResolver, Settings.Secure.ENABLED_NOTIFICATION_LISTENERS) ?: return false
+            return enabled.split(":").contains(ComponentName(this@MainActivity, NiqNotificationListenerService::class.java).flattenToString())
+        }
+        @JavascriptInterface fun deviceCapabilities(): String {
+            val manager = getSystemService(DISPLAY_SERVICE) as DisplayManager
+            val external = JSONArray()
+            manager.displays.filter { it.displayId != Display.DEFAULT_DISPLAY }.forEach {
+                external.put(JSONObject().put("id", it.displayId).put("name", it.name).put("width", it.mode.physicalWidth).put("height", it.mode.physicalHeight))
+            }
+            var keyboard = false
+            var mouse = false
+            InputDevice.getDeviceIds().forEach { id ->
+                val input = InputDevice.getDevice(id) ?: return@forEach
+                if (!input.isVirtual) {
+                    if (input.keyboardType != InputDevice.KEYBOARD_TYPE_NONE) keyboard = true
+                    if (input.sources and InputDevice.SOURCE_MOUSE == InputDevice.SOURCE_MOUSE) mouse = true
+                }
+            }
+            return JSONObject().put("externalDisplays", external).put("keyboard", keyboard).put("mouse", mouse)
+                .put("touchscreen", packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN))
+                .put("externalDisplayConnected", external.length() > 0).toString()
+        }
         @JavascriptInterface fun isDefaultLauncher(): Boolean = isHomeRoleHeld()
         @JavascriptInterface fun requestDefaultLauncher() { runOnUiThread { requestHomeRole() } }
     }
