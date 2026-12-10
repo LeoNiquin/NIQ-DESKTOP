@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">NIQ DESKTOP</string>
+    <string name="device_admin_description">Permite bloquear la pantalla cuando el usuario lo solicita desde NIQ DESKTOP.</string>
+</resources>
