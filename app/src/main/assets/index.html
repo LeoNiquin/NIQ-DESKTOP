@@ -15,6 +15,33 @@
 .start{display:none;position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:min(92vw,430px);max-height:70vh;overflow:auto;background:#172235ee;backdrop-filter:blur(28px);border:1px solid #ffffff25;border-radius:18px;padding:18px;box-shadow:0 20px 70px #0008}
 .start.open{display:block}.search{width:100%;padding:13px 15px;border:1px solid #ffffff30;border-radius:10px;background:#ffffff12;color:white;font-size:15px;margin:10px 0 14px}.appgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.app{background:#ffffff10;border:1px solid #ffffff12;border-radius:12px;color:white;padding:12px 4px;min-height:70px}.app span{display:block;font-size:22px;margin-bottom:5px}.hint{position:absolute;bottom:78px;left:18px;font-size:11px;color:#ffffff99}
 @media(orientation:landscape){.icons{grid-template-columns:repeat(4,78px)}.start{left:12px;transform:none}.hint{display:none}}
+
+/* NIQ DESKTOP 0.2 · touch-first workstation layout */
+html,body{width:100%;height:100%;touch-action:pan-x pan-y}
+button,input{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.shortcut{min-width:88px;min-height:100px;padding:12px 7px;font-size:13px;border:1px solid transparent}
+.shortcut:active{transform:scale(.96);background:#ffffff30}
+.ico{font-size:38px;filter:drop-shadow(0 4px 5px #0007)}
+.taskbar{height:72px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.task{min-width:54px;height:52px;font-size:25px;border:1px solid #ffffff18}
+.search{min-height:50px;font-size:16px}
+.app{min-height:88px;font-size:13px}
+.app:active,.task:active{transform:scale(.96);background:#ffffff35}
+.start{padding:22px}
+@media(min-width:700px){
+ .desktop{padding:26px}
+ .icons{grid-template-columns:repeat(5,100px);gap:20px}
+ .shortcut{width:96px;min-height:112px;font-size:14px}
+ .ico{font-size:44px}
+ .taskbar{height:76px}
+ .start{width:min(560px,70vw);left:50%;transform:translateX(-50%)}
+ .appgrid{grid-template-columns:repeat(4,1fr);gap:12px}
+}
+@media(orientation:landscape) and (min-width:700px){
+ .icons{grid-template-columns:repeat(6,100px)}
+ .start{left:50%;transform:translateX(-50%)}
+}
 </style></head>
 <body><main class="desktop"><div class="glow"></div>
 <div class="icons">
