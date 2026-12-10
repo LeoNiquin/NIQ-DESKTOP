@@ -7,7 +7,22 @@
 :root{--glass:#101d31dd;--line:#ffffff20;--accent:#56b5ff;--text:#f5f8ff}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:#0b1220}
 button,input{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.desktop{height:100dvh;position:relative;overflow:hidden;padding:18px;background:radial-gradient(ellipse at 72% 38%,#27669b 0,#173b68 29%,#0b1220 72%);transition:background .3s}
+.desktop{height:100dvh;position:relative;isolation:isolate;overflow:hidden;padding:18px;background:radial-gradient(ellipse at 72% 38%,#27669b 0,#173b68 29%,#0b1220 72%);transition:background .3s}
+.ambient-scene{position:absolute;inset:-18%;z-index:-1;overflow:hidden;pointer-events:none;perspective:900px}
+.ambient-orb{position:absolute;width:min(68vw,620px);aspect-ratio:1;border-radius:50%;right:8%;top:2%;background:radial-gradient(circle at 34% 28%,#d8f4ff 0,#72caff 7%,#2479c9 24%,#123e79 48%,#08172f 68%,transparent 72%);filter:drop-shadow(0 0 50px #38aaff55);animation:orb-float 17s ease-in-out infinite alternate;transform-style:preserve-3d}
+.ambient-orb:before,.ambient-orb:after{content:"";position:absolute;inset:12%;border:1px solid #b9e8ff55;border-radius:50%;transform:rotateX(68deg) rotateZ(-24deg);box-shadow:0 0 25px #45baff33,inset 0 0 30px #45baff22}
+.ambient-orb:after{inset:2%;transform:rotateX(72deg) rotateZ(38deg);border-color:#8bd8ff35}
+.ambient-ring{position:absolute;width:min(84vw,780px);aspect-ratio:1;right:0;top:-8%;border:1px solid #9bdcff28;border-radius:50%;transform:rotateX(70deg) rotateZ(-22deg);box-shadow:0 0 60px #269cff16;animation:ring-turn 38s linear infinite}
+.ambient-ring.two{width:min(100vw,920px);right:-9%;top:-14%;border-style:dashed;opacity:.55;animation-duration:58s;animation-direction:reverse}
+.ambient-grid{position:absolute;inset:38% -10% -24%;opacity:.2;background-image:linear-gradient(#75caff25 1px,transparent 1px),linear-gradient(90deg,#75caff25 1px,transparent 1px);background-size:54px 54px;transform:perspective(420px) rotateX(62deg) scale(1.5);transform-origin:top center;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 75%,transparent)}
+.ambient-glow{position:absolute;width:42vw;height:42vw;min-width:220px;min-height:220px;left:-10%;bottom:4%;border-radius:50%;background:radial-gradient(circle,#248edb35,transparent 68%);filter:blur(18px);animation:glow-drift 13s ease-in-out infinite alternate}
+@keyframes orb-float{0%{transform:translate3d(0,0,0) rotateY(-12deg) rotateZ(-8deg)}100%{transform:translate3d(-5vw,5vh,35px) rotateY(14deg) rotateZ(10deg)}}
+@keyframes ring-turn{from{rotate:0deg}to{rotate:360deg}}
+@keyframes glow-drift{from{transform:translate3d(0,0,0) scale(.9)}to{transform:translate3d(12vw,-5vh,0) scale(1.2)}}
+.desktop[data-theme="violet"] .ambient-orb{background:radial-gradient(circle at 34% 28%,#f0ddff 0,#c18aff 7%,#7545c9 24%,#39205f 48%,#170d2c 68%,transparent 72%);filter:drop-shadow(0 0 55px #a45aff66)}
+.desktop[data-theme="emerald"] .ambient-orb{background:radial-gradient(circle at 34% 28%,#d5fff0 0,#71f0c2 7%,#208c75 24%,#164b47 48%,#082421 68%,transparent 72%);filter:drop-shadow(0 0 55px #36e0b466)}
+.desktop[data-theme="midnight"] .ambient-orb{background:radial-gradient(circle at 34% 28%,#e2eaff 0,#a7c4ed 7%,#536b91 24%,#29374f 48%,#0c1424 68%,transparent 72%);filter:drop-shadow(0 0 50px #8ba9d644)}
+@media(prefers-reduced-motion:reduce){.ambient-orb,.ambient-ring,.ambient-glow{animation:none!important}}
 .desktop[data-theme="violet"]{background:radial-gradient(ellipse at 70% 35%,#7545a4 0,#30224f 35%,#0b1020 75%)}
 .desktop[data-theme="emerald"]{background:radial-gradient(ellipse at 70% 35%,#287c71 0,#16483f 35%,#091b20 75%)}
 .desktop[data-theme="midnight"]{background:radial-gradient(ellipse at 70% 35%,#34415b 0,#172238 38%,#070b14 78%)}
@@ -47,7 +62,7 @@ button,input{font:inherit}button{color:inherit;cursor:pointer;-webkit-tap-highli
 </style></head>
 <body>
 <main class="desktop" id="desktop" data-theme="blue">
-<div class="glow"></div>
+<div class="ambient-scene" aria-hidden="true"><div class="ambient-grid"></div><div class="ambient-glow"></div><div class="ambient-ring"></div><div class="ambient-ring two"></div><div class="ambient-orb"></div></div><div class="glow"></div>
 <div class="desktop-head"><button class="pill" onclick="openPanel('performance')">⚡ Sistema</button><button class="pill" onclick="openPanel('control')">☰ Control</button><button class="pill" onclick="openPanel('security')">🔐 Seguridad</button><button class="pill" onclick="lockNow()">🔒 Bloquear</button></div>
 <div class="icons">
 <button class="shortcut" onclick="openApps()"><span class="ico">▦</span>Aplicaciones</button>
