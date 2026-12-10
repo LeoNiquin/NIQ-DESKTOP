@@ -8,6 +8,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.hardware.biometrics.BiometricPrompt
+import android.hardware.biometrics.BiometricManager
 import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
@@ -103,7 +104,7 @@ class MainActivity : Activity() {
             val prompt = BiometricPrompt.Builder(this)
                 .setTitle("Desbloquear NIQ DESKTOP")
                 .setSubtitle("Usa el método de seguridad configurado en tu teléfono")
-                .setAllowedAuthenticators(BiometricPrompt.AUTHENTICATORS_BIOMETRIC_STRONG or BiometricPrompt.AUTHENTICATORS_DEVICE_CREDENTIAL)
+                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
                 .build()
             prompt.authenticate(CancellationSignal(), executor, object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) = authResult(true, "Identidad confirmada por Android")
