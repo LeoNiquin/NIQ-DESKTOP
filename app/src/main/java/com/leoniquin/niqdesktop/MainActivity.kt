@@ -92,6 +92,22 @@ class MainActivity : Activity() {
             }
         }
         @JavascriptInterface fun pickFolder() { runOnUiThread { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), folderRequest) } }
+        @JavascriptInterface fun openUri(uriText: String) {
+            runOnUiThread {
+                runCatching {
+                    val uri = Uri.parse(uriText)
+                    val mime = contentResolver.getType(uri) ?: "*/*"
+                    val intent = Intent(Intent.ACTION_VIEW).apply {
+                        setDataAndType(uri, mime)
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                    startActivity(Intent.createChooser(intent, "Abrir con"))
+                }.onFailure {
+                    android.util.Log.e("NIQ-DESKTOP", "No se pudo abrir el archivo", it)
+                    android.widget.Toast.makeText(this@MainActivity, "No hay una aplicación compatible para abrir este archivo", android.widget.Toast.LENGTH_LONG).show()
+                }
+            }
+        }
         @JavascriptInterface fun openSettings(kind: String) {
             runOnUiThread {
                 val action = when (kind) {
