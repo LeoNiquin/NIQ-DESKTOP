@@ -1,0 +1,2 @@
+NIQ DESKTOP 0.1.0
+Primera compilación de prueba del launcher Android.
